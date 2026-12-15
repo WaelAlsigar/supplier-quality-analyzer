@@ -1,16 +1,37 @@
 #supplier quality analyzer
 
-print("supplier quality analyzer")
+print("Supplier Quality analyzer")
 
-#this function calculates the percentage of defective parts
-
+# Function 1: calculate defect rate
 def calculate_defect_rate(total, defective):
-	return (defective / total) * 100
+	return (defective/total) * 100
 
-#test the function using supplier inspection data
+# Fucntion 2: classify supplier quality
+def classify_quality(defect_rate):
 
-results = calculate_defect_rate(1200, 36)
+	if defect_rate < 2:
+		return "Excellent"
+	elif defect_rate < 4:
+		return "Good"
+	elif defect_rate < 6:
+		return "Acceptable"
+	else:
+		return "Poor"
 
-#Display the calculated defect rate
+# Supplier inspection data
 
-print(f"defect rate is: {results:.1f}%")
+inspected = 1200
+defective = 36
+
+# calculate defect rate 
+
+rate = calculate_defect_rate(inspected, defective)
+
+# Classify quality 
+
+classification = classify_quality(rate)
+
+# Display results 
+
+print(f"defect rate: {rate:.1f}%")
+print(f"quality classification: {classification}")
